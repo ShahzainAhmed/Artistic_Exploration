@@ -11,16 +11,37 @@ class OnboardingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          SizedBox(height: 300.h),
           Padding(
-            padding: EdgeInsets.symmetric(horizontal: 30.w),
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Text(
-              "An Artistic Exploration",
-              style: AppTypography.playfairMedium(44)
-                  .copyWith(color: AppColors.kWhiteColor),
+              "An Artistic",
+              style: AppTypography.playfairLight(50)
+                  .copyWith(color: AppColors.kWhiteColor, height: 0.9.h),
             ),
           ),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Text(
+              "Exploration",
+              style: AppTypography.playfairLight(50).copyWith(
+                  color: AppColors.kWhiteColor,
+                  height: 0.9.h,
+                  letterSpacing: 2.0.sp),
+            ),
+          ),
+          SizedBox(height: 14.h),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Text(
+              "Explore unique collection - Buy or sell \nyour favourite artwork",
+              style: AppTypography.interMedium(13)
+                  .copyWith(color: AppColors.kGreyColor),
+            ),
+          ),
+          SizedBox(height: 150.h),
           Padding(
             padding: EdgeInsets.only(right: 20.w),
             child: Row(
@@ -29,12 +50,12 @@ class OnboardingScreen extends StatelessWidget {
                 Text(
                   "Explore More",
                   style: AppTypography.playfairLight(16)
-                      .copyWith(color: AppColors.kWhiteColor),
+                      .copyWith(color: AppColors.kGreyColor),
                 ),
                 SizedBox(width: 6.w),
                 Icon(
                   Iconsax.arrow_right_1,
-                  color: AppColors.kWhiteColor,
+                  color: AppColors.kGreyColor,
                   size: 16.sp,
                 )
               ],
