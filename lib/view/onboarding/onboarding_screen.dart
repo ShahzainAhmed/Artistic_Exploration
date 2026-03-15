@@ -1,5 +1,8 @@
 import 'package:artistic_exploration/resources/app_colors.dart';
 import 'package:artistic_exploration/resources/app_typography.dart';
+import 'package:artistic_exploration/view/onboarding/widgets/art_collage.dart';
+import 'package:artistic_exploration/view/onboarding/widgets/custom_painter.dart';
+import 'package:artistic_exploration/view/onboarding/widgets/marquee_text_strip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:iconsax/iconsax.dart';
@@ -13,7 +16,10 @@ class OnboardingScreen extends StatelessWidget {
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(height: 300.h),
+          ArtCollage(),
+          SizedBox(height: 14.h),
+          MarqueeTextStrip(),
+          SizedBox(height: 20.h),
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
             child: Text(
@@ -41,24 +47,41 @@ class OnboardingScreen extends StatelessWidget {
                   .copyWith(color: AppColors.kGreyColor),
             ),
           ),
-          SizedBox(height: 150.h),
+          // SizedBox(height: 50.h),
+          Spacer(),
           Padding(
-            padding: EdgeInsets.only(right: 20.w),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.end,
-              children: [
-                Text(
-                  "Explore More",
-                  style: AppTypography.playfairLight(16)
-                      .copyWith(color: AppColors.kGreyColor),
+            padding: EdgeInsets.only(right: 20.w, bottom: 40.h),
+            child: Align(
+              alignment: Alignment.centerRight,
+              child: CustomPaint(
+                painter: FadedEllipsePainter(),
+                child: Padding(
+                  padding:
+                      EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
+                  child: GestureDetector(
+                    onTap: () {
+                      print("Add Navigation Logic Here");
+                    },
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          "Explore more",
+                          style: AppTypography.playfairLight(13).copyWith(
+                            color: AppColors.kWhiteColor,
+                          ),
+                        ),
+                        SizedBox(width: 8.w),
+                        Icon(
+                          Iconsax.arrow_right_1,
+                          color: AppColors.kWhiteColor,
+                          size: 18.sp,
+                        )
+                      ],
+                    ),
+                  ),
                 ),
-                SizedBox(width: 6.w),
-                Icon(
-                  Iconsax.arrow_right_1,
-                  color: AppColors.kGreyColor,
-                  size: 16.sp,
-                )
-              ],
+              ),
             ),
           )
         ],
