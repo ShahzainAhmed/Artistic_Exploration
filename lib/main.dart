@@ -22,10 +22,10 @@ class MyApp extends StatelessWidget {
       builder: (context, child) {
         return GetMaterialApp(
           debugShowCheckedModeBanner: false,
-          title: 'Art Gallery',
+          title: 'Artistic Exploration',
           theme: AppThemes.defaultTheme,
           getPages: AppPages.getPages,
-          initialRoute: AppRoutes.splashScreen,
+          initialRoute: AppRoutes.onboardingScreen,
         );
       },
     );
