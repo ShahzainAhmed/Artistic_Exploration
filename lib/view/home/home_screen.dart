@@ -1,5 +1,6 @@
 import 'package:artistic_exploration/resources/app_colors.dart';
 import 'package:artistic_exploration/resources/app_typography.dart';
+import 'package:artistic_exploration/view/home/widgets/search_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:iconsax/iconsax.dart';
@@ -27,6 +28,7 @@ class HomeScreen extends StatelessWidget {
               style: AppTypography.playfairLight(53)
                   .copyWith(color: AppColors.kWhiteColor, height: 0.9.h),
             ),
+            SearchBarWidget(),
           ],
         ),
       ),

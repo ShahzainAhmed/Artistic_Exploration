@@ -5,6 +5,7 @@ class AppColors {
   static const Color kWhiteColor = Colors.white;
   static const Color kBlackColor = Colors.black;
   static const Color kGreyColor = Color.fromARGB(229, 173, 175, 166);
+  static const Color kDarkGreyColor = Color(0xff2c2c2c);
   static const Color kTransparentColor = Colors.transparent;
   static const Color kCategory1 = Color(0xff9d9b8c);
   static const Color kCategory2 = Color(0xff262c36);
