@@ -1,5 +1,6 @@
 import 'package:artistic_exploration/resources/app_colors.dart';
 import 'package:artistic_exploration/resources/app_typography.dart';
+import 'package:artistic_exploration/view/home/widgets/category_tiles.dart';
 import 'package:artistic_exploration/view/home/widgets/search_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -18,19 +19,46 @@ class HomeScreen extends StatelessWidget {
           Icon(Icons.shopping_cart_outlined, color: AppColors.kGreyColor),
         ],
       ),
-      body: Padding(
-        padding: EdgeInsets.symmetric(horizontal: 20.w),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
+      body: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Text(
               "Art\nPieces",
               style: AppTypography.playfairLight(53)
                   .copyWith(color: AppColors.kWhiteColor, height: 0.9.h),
             ),
-            SearchBarWidget(),
-          ],
-        ),
+          ),
+          SearchBarWidget(),
+          Padding(
+            padding: EdgeInsets.symmetric(horizontal: 20.w),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Text(
+                  "Current Auctions",
+                  style: AppTypography.interMedium(16)
+                      .copyWith(color: AppColors.kWhiteColor),
+                ),
+                Row(
+                  children: [
+                    Text(
+                      "View All",
+                      style: AppTypography.interMedium(13)
+                          .copyWith(color: AppColors.kGreyColor),
+                    ),
+                    SizedBox(width: 4.w),
+                    Icon(Icons.arrow_right,
+                        color: AppColors.kGreyColor, size: 16.sp)
+                  ],
+                ),
+              ],
+            ),
+          ),
+          CategoryTabs(),
+        ],
       ),
     );
   }

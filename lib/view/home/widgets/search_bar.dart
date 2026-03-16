@@ -10,7 +10,7 @@ class SearchBarWidget extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: EdgeInsets.symmetric(vertical: 20.h),
+      padding: EdgeInsets.symmetric(vertical: 20.h, horizontal: 20.w),
       child: TextField(
         decoration: InputDecoration(
           hintText: 'Search',
