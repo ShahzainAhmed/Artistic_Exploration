@@ -1,10 +1,12 @@
 import 'package:artistic_exploration/resources/app_colors.dart';
 import 'package:artistic_exploration/resources/app_typography.dart';
+import 'package:artistic_exploration/routes/app_routes.dart';
 import 'package:artistic_exploration/view/onboarding/widgets/art_collage.dart';
 import 'package:artistic_exploration/view/onboarding/widgets/custom_painter.dart';
 import 'package:artistic_exploration/view/onboarding/widgets/marquee_text_strip.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
 
 class OnboardingScreen extends StatelessWidget {
@@ -59,9 +61,7 @@ class OnboardingScreen extends StatelessWidget {
                   padding:
                       EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
                   child: GestureDetector(
-                    onTap: () {
-                      print("Add Navigation Logic Here");
-                    },
+                    onTap: () => Get.toNamed(AppRoutes.homeScreen),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
