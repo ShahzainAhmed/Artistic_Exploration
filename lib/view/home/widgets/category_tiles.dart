@@ -25,7 +25,7 @@ class _CategoryTabsState extends State<CategoryTabs> {
     return SizedBox(
       height: 60,
       child: ListView.separated(
-        separatorBuilder: (context, index) => SizedBox(width: 12.w),
+        separatorBuilder: (context, index) => SizedBox(width: 6.w),
         scrollDirection: Axis.horizontal,
         itemCount: categories.length,
         itemBuilder: (context, index) {
