@@ -3,8 +3,10 @@
 import 'package:artistic_exploration/models/paintings_model.dart';
 import 'package:artistic_exploration/resources/app_colors.dart';
 import 'package:artistic_exploration/resources/app_typography.dart';
+import 'package:artistic_exploration/routes/app_routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
 
 class PaintingsGrid extends StatelessWidget {
   const PaintingsGrid({super.key});
@@ -28,16 +30,19 @@ class PaintingsGrid extends StatelessWidget {
           children: [
             AspectRatio(
               aspectRatio: 0.9,
-              child: Container(
-                decoration: BoxDecoration(
-                  borderRadius: _getDynamicRadius(index),
-                  border: Border.all(
-                    color: AppColors.kWhiteColor.withOpacity(0.4),
-                    width: 1,
-                  ),
-                  image: DecorationImage(
-                    image: AssetImage(paintingsList[index].image),
-                    fit: BoxFit.cover,
+              child: GestureDetector(
+                onTap: () => Get.toNamed(AppRoutes.detailScreen, arguments: paintingsList[index]),
+                child: Container(
+                  decoration: BoxDecoration(
+                    borderRadius: _getDynamicRadius(index),
+                    border: Border.all(
+                      color: AppColors.kWhiteColor.withOpacity(0.4),
+                      width: 1,
+                    ),
+                    image: DecorationImage(
+                      image: AssetImage(paintingsList[index].image),
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
               ),

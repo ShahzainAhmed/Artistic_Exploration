@@ -1,4 +1,5 @@
 import 'package:artistic_exploration/routes/app_routes.dart';
+import 'package:artistic_exploration/view/detail/detail_screen.dart';
 import 'package:artistic_exploration/view/home/home_screen.dart';
 import 'package:artistic_exploration/view/onboarding/onboarding_screen.dart';
 import 'package:artistic_exploration/widgets/bottom_bar_widget.dart';
@@ -7,8 +8,11 @@ import 'package:get/get.dart';
 class AppPages {
   AppPages._(); // private
   static var getPages = [
-    GetPage(name: AppRoutes.bottomNavigationBar, page: () => const BottomBar()),
+    // GetPage(name: AppRoutes.bottomNavigationBar, page: () => const BottomBar()),
+    GetPage(
+        name: AppRoutes.onboardingScreen, page: () => const OnboardingScreen()),
     GetPage(name: AppRoutes.homeScreen, page: () => const HomeScreen()),
-    GetPage(name: AppRoutes.onboardingScreen, page: () => const OnboardingScreen()),
+    GetPage(name: AppRoutes.bottomNavigationBar, page: () => const BottomBar()),
+    GetPage(name: AppRoutes.detailScreen, page: () => DetailScreen()),
   ];
 }
