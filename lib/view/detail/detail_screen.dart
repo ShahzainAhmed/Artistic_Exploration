@@ -50,11 +50,10 @@ class DetailScreen extends StatelessWidget {
                       ),
                       boxShadow: [
                         BoxShadow(
-                          color: AppColors.kBlackColor
-                              .withOpacity(0.5), // Soft dark shadow
-                          spreadRadius: 2, // How far the shadow extends
-                          blurRadius: 25, // How soft the edges are
-                          offset: const Offset(0, 12), // Pushes the shadow down
+                          color: AppColors.kBlackColor.withOpacity(0.5),
+                          spreadRadius: 2,
+                          blurRadius: 25,
+                          offset: const Offset(0, 12),
                         ),
                       ],
                     ),
