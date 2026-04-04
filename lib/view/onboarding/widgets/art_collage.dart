@@ -21,8 +21,9 @@ class ArtCollage extends StatelessWidget {
               children: [
                 Expanded(
                   flex: 4,
+                  // Top piece slides down
                   child: FadeInDown(
-                    delay: const Duration(milliseconds: 100), // 1st to appear
+                    delay: const Duration(milliseconds: 100),
                     duration: animDuration,
                     child: _buildImage(
                       AppAssets.pic1,
@@ -33,8 +34,9 @@ class ArtCollage extends StatelessWidget {
                 SizedBox(height: 4.h),
                 Expanded(
                   flex: 6,
-                  child: FadeInDown(
-                    delay: const Duration(milliseconds: 250), // 2nd
+                  // Bottom piece slides up to meet it
+                  child: FadeInUp(
+                    delay: const Duration(milliseconds: 100),
                     duration: animDuration,
                     child: _buildImage(
                       AppAssets.pic2,
@@ -55,7 +57,8 @@ class ArtCollage extends StatelessWidget {
                 Expanded(
                   flex: 6,
                   child: FadeInDown(
-                    delay: const Duration(milliseconds: 400), // 3rd
+                    delay: const Duration(
+                        milliseconds: 250), // Col 2 slightly delayed
                     duration: animDuration,
                     child: _buildImage(
                       AppAssets.pic3,
@@ -67,8 +70,8 @@ class ArtCollage extends StatelessWidget {
                 SizedBox(height: 4.h),
                 Expanded(
                   flex: 5,
-                  child: FadeInDown(
-                    delay: const Duration(milliseconds: 550), // 4th
+                  child: FadeInUp(
+                    delay: const Duration(milliseconds: 250),
                     duration: animDuration,
                     child: _buildImage(
                       AppAssets.pic4,
@@ -91,7 +94,8 @@ class ArtCollage extends StatelessWidget {
                 Expanded(
                   flex: 4,
                   child: FadeInDown(
-                    delay: const Duration(milliseconds: 700), // 5th
+                    delay:
+                        const Duration(milliseconds: 400), // Col 3 delayed last
                     duration: animDuration,
                     child: _buildImage(
                       AppAssets.pic5,
@@ -102,8 +106,8 @@ class ArtCollage extends StatelessWidget {
                 SizedBox(height: 4.h),
                 Expanded(
                   flex: 5,
-                  child: FadeInDown(
-                    delay: const Duration(milliseconds: 850), // 6th
+                  child: FadeInUp(
+                    delay: const Duration(milliseconds: 400),
                     duration: animDuration,
                     child: _buildImage(
                       AppAssets.pic6,
