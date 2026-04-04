@@ -50,6 +50,7 @@ dependencies:
   video_player: ^2.10.0
   home_indicator: ^2.0.2
   iconsax: ^0.0.8
+  marquee: ^2.3.0
 
 dev_dependencies:
   flutter_test:

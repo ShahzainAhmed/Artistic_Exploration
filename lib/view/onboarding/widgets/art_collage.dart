@@ -1,3 +1,4 @@
+import 'package:animate_do/animate_do.dart';
 import 'package:artistic_exploration/resources/app_assets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -7,6 +8,8 @@ class ArtCollage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const animDuration = Duration(milliseconds: 800);
+
     return SizedBox(
       height: 360.h,
       child: Row(
@@ -18,18 +21,26 @@ class ArtCollage extends StatelessWidget {
               children: [
                 Expanded(
                   flex: 4,
-                  child: _buildImage(
-                    AppAssets.pic1,
-                    borderRadiusBottomRight: 30.r,
+                  child: FadeInDown(
+                    delay: const Duration(milliseconds: 100), // 1st to appear
+                    duration: animDuration,
+                    child: _buildImage(
+                      AppAssets.pic1,
+                      borderRadiusBottomRight: 30.r,
+                    ),
                   ),
                 ),
                 SizedBox(height: 4.h),
                 Expanded(
                   flex: 6,
-                  child: _buildImage(
-                    AppAssets.pic2,
-                    borderRadiusTopRight: 30.r,
-                    borderRadiusBottomRight: 30.r,
+                  child: FadeInDown(
+                    delay: const Duration(milliseconds: 250), // 2nd
+                    duration: animDuration,
+                    child: _buildImage(
+                      AppAssets.pic2,
+                      borderRadiusTopRight: 30.r,
+                      borderRadiusBottomRight: 30.r,
+                    ),
                   ),
                 ),
               ],
@@ -43,21 +54,29 @@ class ArtCollage extends StatelessWidget {
               children: [
                 Expanded(
                   flex: 6,
-                  child: _buildImage(
-                    AppAssets.pic3,
-                    borderRadiusBottomLeft: 30.r,
-                    borderRadiusBottomRight: 30.r,
+                  child: FadeInDown(
+                    delay: const Duration(milliseconds: 400), // 3rd
+                    duration: animDuration,
+                    child: _buildImage(
+                      AppAssets.pic3,
+                      borderRadiusBottomLeft: 30.r,
+                      borderRadiusBottomRight: 30.r,
+                    ),
                   ),
                 ),
                 SizedBox(height: 4.h),
                 Expanded(
                   flex: 5,
-                  child: _buildImage(
-                    AppAssets.pic4,
-                    borderRadiusTopLeft: 20.r,
-                    borderRadiusTopRight: 20.r,
-                    borderRadiusBottomLeft: 20.r,
-                    borderRadiusBottomRight: 20.r,
+                  child: FadeInDown(
+                    delay: const Duration(milliseconds: 550), // 4th
+                    duration: animDuration,
+                    child: _buildImage(
+                      AppAssets.pic4,
+                      borderRadiusTopLeft: 20.r,
+                      borderRadiusTopRight: 20.r,
+                      borderRadiusBottomLeft: 20.r,
+                      borderRadiusBottomRight: 20.r,
+                    ),
                   ),
                 ),
               ],
@@ -71,20 +90,28 @@ class ArtCollage extends StatelessWidget {
               children: [
                 Expanded(
                   flex: 4,
-                  child: _buildImage(
-                    AppAssets.pic5,
-                    borderRadiusBottomLeft: 30.r,
+                  child: FadeInDown(
+                    delay: const Duration(milliseconds: 700), // 5th
+                    duration: animDuration,
+                    child: _buildImage(
+                      AppAssets.pic5,
+                      borderRadiusBottomLeft: 30.r,
+                    ),
                   ),
                 ),
                 SizedBox(height: 4.h),
                 Expanded(
                   flex: 5,
-                  child: _buildImage(
-                    AppAssets.pic6,
-                    borderRadiusTopLeft: 30.r,
-                    borderRadiusBottomLeft: 30.r,
+                  child: FadeInDown(
+                    delay: const Duration(milliseconds: 850), // 6th
+                    duration: animDuration,
+                    child: _buildImage(
+                      AppAssets.pic6,
+                      borderRadiusTopLeft: 30.r,
+                      borderRadiusBottomLeft: 30.r,
+                    ),
                   ),
-                ),
+                )
               ],
             ),
           ),

@@ -49,7 +49,6 @@ class OnboardingScreen extends StatelessWidget {
                   .copyWith(color: AppColors.kGreyColor),
             ),
           ),
-          // SizedBox(height: 50.h),
           Spacer(),
           Padding(
             padding: EdgeInsets.only(right: 20.w, bottom: 40.h),
