@@ -18,43 +18,43 @@ List<PaintingsModel> paintingsList = [
   PaintingsModel(
     image: AppAssets.pic1,
     title: "The Starry Night",
-    price: "100",
+    price: "100.00",
     description:
-        "The Starry Night is an oil on canvas painting by Dutch Post-Impressionist painter Vincent van Gogh. Painted in June 1889, it depicts the view from the east-facing window of his asylum room at Saint-Rémy-de-Provence, just before sunrise, with the addition of an idealized village.",
+        "A famous oil painting by Vincent van Gogh, showing a swirling night sky over a quiet village.",
   ),
   PaintingsModel(
     image: AppAssets.pic2,
     title: "Mona Lisa",
     price: "200",
     description:
-        "The Mona Lisa is a half-length portrait painting by the Italian Renaissance artist Leonardo da Vinci. It is considered an archetypal masterpiece of the Italian Renaissance and has been described as 'the best known, the most visited, the most written about, the most sung about, the most parodied work of art in the world.'",
+        "A renowned portrait by Leonardo da Vinci, known for its mysterious expression and artistic mastery.",
   ),
   PaintingsModel(
     image: AppAssets.pic3,
     title: "The Scream",
     price: "150",
     description:
-        "The Scream is the popular name given to a composition created by Norwegian Expressionist artist Edvard Munch in 1893. The agonized face has become one of the most iconic images of art, seen as symbolizing the anxiety of",
+        "An iconic artwork by Edvard Munch, representing deep anxiety and emotional intensity.",
   ),
   PaintingsModel(
     image: AppAssets.pic4,
     title: "The Starry Night",
-    price: "100",
+    price: "100.00",
     description:
-        "The Starry Night is an oil on canvas painting by Dutch Post-Impressionist painter Vincent van Gogh. Painted in June 1889, it depicts the view from the east-facing window of his asylum room at Saint-Rémy-de-Provence, just before sunrise, with the addition of an idealized village.",
+        "Depicts a glowing night sky filled with movement, painted during van Gogh’s time in an asylum.",
   ),
   PaintingsModel(
     image: AppAssets.pic5,
     title: "Mona Lisa",
     price: "200",
     description:
-        "The Mona Lisa is a half-length portrait painting by the Italian Renaissance artist Leonardo da Vinci. It is considered an archetypal masterpiece of the Italian Renaissance and has been described as 'the best known, the most visited, the most written about, the most sung about, the most parodied work of art in the world.'",
+        "A timeless Renaissance painting admired for its subtle smile and realistic detail.",
   ),
   PaintingsModel(
     image: AppAssets.pic6,
     title: "The Scream",
     price: "150",
     description:
-        "The Scream is the popular name given to a composition created by Norwegian Expressionist artist Edvard Munch in 1893. The agonized face has become one of the most iconic images of art, seen as symbolizing the anxiety of",
+        "A powerful expressionist piece capturing fear and psychological tension.",
   ),
 ];
