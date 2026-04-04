@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:iconsax/iconsax.dart';
+import 'package:bounce/bounce.dart' as bounce;
 
 class OnboardingScreen extends StatelessWidget {
   const OnboardingScreen({super.key});
@@ -90,13 +91,13 @@ class OnboardingScreen extends StatelessWidget {
               child: FadeInUp(
                 delay: const Duration(milliseconds: 1100),
                 duration: animDuration,
-                child: CustomPaint(
-                  painter: FadedEllipsePainter(),
-                  child: Padding(
-                    padding:
-                        EdgeInsets.symmetric(horizontal: 20.w, vertical: 12.h),
-                    child: GestureDetector(
-                      onTap: () => Get.toNamed(AppRoutes.homeScreen),
+                child: bounce.Bounce(
+                  onTap: () => Get.toNamed(AppRoutes.homeScreen),
+                  child: CustomPaint(
+                    painter: FadedEllipsePainter(),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                          horizontal: 20.w, vertical: 12.h),
                       child: Row(
                         mainAxisSize: MainAxisSize.min,
                         children: [

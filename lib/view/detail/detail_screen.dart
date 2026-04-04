@@ -1,5 +1,6 @@
 // ignore_for_file: deprecated_member_use
 
+import 'package:animate_do/animate_do.dart';
 import 'package:artistic_exploration/models/paintings_model.dart';
 import 'package:artistic_exploration/resources/app_colors.dart';
 import 'package:artistic_exploration/resources/app_typography.dart';
@@ -15,90 +16,115 @@ class DetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const animDuration = Duration(milliseconds: 800);
+
     return Scaffold(
       appBar: AppBar(
-        leading: IconButton(
-          onPressed: () => Get.back(),
-          icon: const Icon(
-            Icons.arrow_back_ios,
-            color: AppColors.kWhiteColor,
+        // 1. Subtle fade for the back button
+        leading: FadeIn(
+          duration: animDuration,
+          child: IconButton(
+            onPressed: () => Get.back(),
+            icon: const Icon(
+              Icons.arrow_back_ios,
+              color: AppColors.kWhiteColor,
+            ),
           ),
         ),
       ),
       body: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(
-            height: 260.h,
-            width: double.infinity,
-            child: Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Padding(
-                  padding: EdgeInsets.symmetric(horizontal: 40.w),
-                  child: Container(
-                    height: 260.h,
-                    width: double.infinity,
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(140.r),
-                        topRight: Radius.circular(140.r),
-                      ),
-                      image: DecorationImage(
-                        image: AssetImage(data.image),
-                        fit: BoxFit.cover,
-                      ),
-                      boxShadow: [
-                        BoxShadow(
-                          color: AppColors.kBlackColor.withOpacity(0.5),
-                          spreadRadius: 2,
-                          blurRadius: 25,
-                          offset: const Offset(0, 12),
+          // 2. Hero Image gracefully drops down
+          FadeInDown(
+            delay: const Duration(milliseconds: 100),
+            duration: animDuration,
+            child: SizedBox(
+              height: 260.h,
+              width: double.infinity,
+              child: Stack(
+                clipBehavior: Clip.none,
+                children: [
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 40.w),
+                    child: Container(
+                      height: 260.h,
+                      width: double.infinity,
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(140.r),
+                          topRight: Radius.circular(140.r),
                         ),
-                      ],
-                    ),
-                  ),
-                ),
-                Positioned(
-                  left: 30.w,
-                  right: 60.w,
-                  bottom: 14.h,
-                  child: Container(
-                    height: 260.h,
-                    decoration: BoxDecoration(
-                      border: Border.all(
-                        color: AppColors.kWhiteColor,
-                        width: 1.2,
-                      ),
-                      borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(200.r),
-                        topRight: Radius.circular(200.r),
+                        image: DecorationImage(
+                          image: AssetImage(data.image),
+                          fit: BoxFit.cover,
+                        ),
+                        boxShadow: [
+                          BoxShadow(
+                            color: AppColors.kBlackColor.withOpacity(0.5),
+                            spreadRadius: 2,
+                            blurRadius: 25,
+                            offset: const Offset(0, 12),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                ),
-              ],
+                  Positioned(
+                    left: 30.w,
+                    right: 60.w,
+                    bottom: 14.h,
+                    child: Container(
+                      height: 260.h,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: AppColors.kWhiteColor,
+                          width: 1.2,
+                        ),
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(200.r),
+                          topRight: Radius.circular(200.r),
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           ),
           SizedBox(height: 20.h),
+
+          // 3. Title slides up
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Text(
-              data.title,
-              style: AppTypography.playfairMedium(36)
-                  .copyWith(color: AppColors.kWhiteColor),
+            child: FadeInUp(
+              delay: const Duration(milliseconds: 300),
+              duration: animDuration,
+              child: Text(
+                data.title,
+                style: AppTypography.playfairMedium(36)
+                    .copyWith(color: AppColors.kWhiteColor),
+              ),
             ),
           ),
           SizedBox(height: 12.h),
+
+          // 4. Description slides up slightly after title
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Text(
-              data.description,
-              style: AppTypography.interLight(14)
-                  .copyWith(color: AppColors.kGreyColor),
+            child: FadeInUp(
+              delay: const Duration(milliseconds: 450),
+              duration: animDuration,
+              child: Text(
+                data.description,
+                style: AppTypography.interLight(14)
+                    .copyWith(color: AppColors.kGreyColor),
+              ),
             ),
           ),
           SizedBox(height: 20.h),
+
+          // 5. Dimensions slide in one by one from the right!
           SizedBox(
             height: 48.h,
             child: ListView.separated(
@@ -108,39 +134,45 @@ class DetailScreen extends StatelessWidget {
               itemCount: data.dimensions.length,
               itemBuilder: (context, index) {
                 final dimension = data.dimensions[index];
-                return Container(
-                  width: 54.w,
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12.r),
-                    border: Border.all(
-                      color: AppColors.kWhiteColor.withOpacity(0.6),
+
+                return FadeInRight(
+                  // Dynamic delay based on the index creates a staggered effect!
+                  delay: Duration(milliseconds: 600 + (index * 150)),
+                  duration: animDuration,
+                  child: Container(
+                    width: 54.w,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12.r),
+                      border: Border.all(
+                        color: AppColors.kWhiteColor.withOpacity(0.6),
+                      ),
                     ),
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                    children: [
-                      if (dimension.rotate)
-                        RotatedBox(
-                          quarterTurns: 1, // Rotates 90 degrees clockwise
-                          child: Icon(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                      children: [
+                        if (dimension.rotate)
+                          RotatedBox(
+                            quarterTurns: 1,
+                            child: Icon(
+                              dimension.icon,
+                              size: 20,
+                              color: AppColors.kWhiteColor,
+                            ),
+                          )
+                        else
+                          Icon(
                             dimension.icon,
                             size: 20,
                             color: AppColors.kWhiteColor,
                           ),
-                        )
-                      else
-                        Icon(
-                          dimension.icon,
-                          size: 20,
-                          color: AppColors.kWhiteColor,
+                        Text(
+                          dimension.value,
+                          style: AppTypography.interMedium(10).copyWith(
+                            color: AppColors.kWhiteColor.withOpacity(0.5),
+                          ),
                         ),
-                      Text(
-                        dimension.value,
-                        style: AppTypography.interMedium(10).copyWith(
-                          color: AppColors.kWhiteColor.withOpacity(0.5),
-                        ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 );
               },
@@ -148,7 +180,13 @@ class DetailScreen extends StatelessWidget {
           )
         ],
       ),
-      bottomSheet: BottomSheetWidget(),
+
+      // 6. Bottom sheet smoothly slides up to lock everything in
+      bottomSheet: FadeInUp(
+        delay: const Duration(milliseconds: 800),
+        duration: animDuration,
+        child: BottomSheetWidget(),
+      ),
     );
   }
 }
