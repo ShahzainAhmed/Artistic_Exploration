@@ -7,7 +7,6 @@ import 'package:artistic_exploration/view/detail/widgets/bottom_sheet_widget.dar
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
-import 'package:iconsax/iconsax.dart';
 
 class DetailScreen extends StatelessWidget {
   DetailScreen({super.key});
@@ -30,7 +29,7 @@ class DetailScreen extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
-            height: 300.h,
+            height: 260.h,
             width: double.infinity,
             child: Stack(
               clipBehavior: Clip.none,
@@ -38,7 +37,7 @@ class DetailScreen extends StatelessWidget {
                 Padding(
                   padding: EdgeInsets.symmetric(horizontal: 40.w),
                   child: Container(
-                    height: 300.h,
+                    height: 260.h,
                     width: double.infinity,
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.only(
@@ -49,23 +48,32 @@ class DetailScreen extends StatelessWidget {
                         image: AssetImage(data.image),
                         fit: BoxFit.cover,
                       ),
+                      boxShadow: [
+                        BoxShadow(
+                          color: AppColors.kBlackColor
+                              .withOpacity(0.5), // Soft dark shadow
+                          spreadRadius: 2, // How far the shadow extends
+                          blurRadius: 25, // How soft the edges are
+                          offset: const Offset(0, 12), // Pushes the shadow down
+                        ),
+                      ],
                     ),
                   ),
                 ),
                 Positioned(
-                  left: 22.w,
-                  right: 70.w,
-                  bottom: 10.h,
+                  left: 30.w,
+                  right: 60.w,
+                  bottom: 14.h,
                   child: Container(
-                    height: 300.h,
+                    height: 260.h,
                     decoration: BoxDecoration(
                       border: Border.all(
                         color: AppColors.kWhiteColor,
                         width: 1.2,
                       ),
                       borderRadius: BorderRadius.only(
-                        topLeft: Radius.circular(140.r),
-                        topRight: Radius.circular(140.r),
+                        topLeft: Radius.circular(200.r),
+                        topRight: Radius.circular(200.r),
                       ),
                     ),
                   ),
@@ -93,15 +101,16 @@ class DetailScreen extends StatelessWidget {
           ),
           SizedBox(height: 20.h),
           SizedBox(
-            height: 50.h,
+            height: 48.h,
             child: ListView.separated(
               padding: EdgeInsets.symmetric(horizontal: 20.w),
               scrollDirection: Axis.horizontal,
               separatorBuilder: (context, index) => SizedBox(width: 10.w),
               itemCount: data.dimensions.length,
               itemBuilder: (context, index) {
+                final dimension = data.dimensions[index];
                 return Container(
-                  width: 55.w,
+                  width: 54.w,
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12.r),
                     border: Border.all(
@@ -111,10 +120,23 @@ class DetailScreen extends StatelessWidget {
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                     children: [
-                      Icon(Iconsax.ruler,
-                          size: 18, color: AppColors.kWhiteColor),
+                      if (dimension.rotate)
+                        RotatedBox(
+                          quarterTurns: 1, // Rotates 90 degrees clockwise
+                          child: Icon(
+                            dimension.icon,
+                            size: 20,
+                            color: AppColors.kWhiteColor,
+                          ),
+                        )
+                      else
+                        Icon(
+                          dimension.icon,
+                          size: 20,
+                          color: AppColors.kWhiteColor,
+                        ),
                       Text(
-                        data.dimensions[index],
+                        dimension.value,
                         style: AppTypography.interMedium(10).copyWith(
                           color: AppColors.kWhiteColor.withOpacity(0.5),
                         ),

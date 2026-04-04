@@ -39,11 +39,12 @@ class BottomSheetWidget extends StatelessWidget {
                   color: AppColors.kBlackColor,
                 ),
                 child: Center(
-                    child: Text(
-                  "Add to Cart",
-                  style: AppTypography.interBold(14)
-                      .copyWith(color: AppColors.kWhiteColor),
-                )),
+                  child: Text(
+                    "Add to Cart",
+                    style: AppTypography.interBold(16)
+                        .copyWith(color: AppColors.kWhiteColor),
+                  ),
+                ),
               ),
             )
           ],

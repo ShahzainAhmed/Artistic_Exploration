@@ -60,9 +60,13 @@ class PaintingsGrid extends StatelessWidget {
                 ),
                 LikeButton(
                   size: 22,
+                  circleColor: CircleColor(
+                    start: AppColors.kPinkColor,
+                    end: AppColors.kPinkColor,
+                  ),
                   bubblesColor: const BubblesColor(
-                    dotPrimaryColor: AppColors.kCategory3,
-                    dotSecondaryColor: AppColors.kCategory3,
+                    dotPrimaryColor: AppColors.kPinkColor,
+                    dotSecondaryColor: AppColors.kPinkColor,
                   ),
                   likeBuilder: (isLiked) => isLiked
                       ? Icon(
