@@ -7,6 +7,7 @@ import 'package:artistic_exploration/routes/app_routes.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
+import 'package:like_button/like_button.dart';
 
 class PaintingsGrid extends StatelessWidget {
   const PaintingsGrid({super.key});
@@ -31,7 +32,8 @@ class PaintingsGrid extends StatelessWidget {
             AspectRatio(
               aspectRatio: 0.9,
               child: GestureDetector(
-                onTap: () => Get.toNamed(AppRoutes.detailScreen, arguments: paintingsList[index]),
+                onTap: () => Get.toNamed(AppRoutes.detailScreen,
+                    arguments: paintingsList[index]),
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: _getDynamicRadius(index),
@@ -56,10 +58,25 @@ class PaintingsGrid extends StatelessWidget {
                   style: AppTypography.interMedium(14)
                       .copyWith(color: AppColors.kWhiteColor),
                 ),
-                Icon(
-                  CupertinoIcons.heart,
-                  color: AppColors.kGreyColor,
-                  size: 18.sp,
+                LikeButton(
+                  size: 22,
+                  bubblesColor: const BubblesColor(
+                    dotPrimaryColor: AppColors.kCategory3,
+                    dotSecondaryColor: AppColors.kCategory3,
+                  ),
+                  likeBuilder: (isLiked) => isLiked
+                      ? Icon(
+                          CupertinoIcons.heart_fill,
+                          color: AppColors.kPinkColor,
+                          size: 22,
+                        )
+                      : Icon(
+                          CupertinoIcons.heart,
+                          color: isLiked
+                              ? AppColors.kPinkColor
+                              : AppColors.kWhiteColor.withOpacity(0.6),
+                          size: 22,
+                        ),
                 )
               ],
             ),

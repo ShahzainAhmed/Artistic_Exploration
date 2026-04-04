@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use
+
 import 'package:artistic_exploration/models/paintings_model.dart';
 import 'package:artistic_exploration/resources/app_colors.dart';
 import 'package:artistic_exploration/resources/app_typography.dart';
@@ -90,42 +92,42 @@ class DetailScreen extends StatelessWidget {
             ),
           ),
           SizedBox(height: 20.h),
-          Padding(
-            padding: EdgeInsets.symmetric(horizontal: 20.w),
-            child: Row(
-              children: [
-                _infoBox(Iconsax.ruler, "24 x 36"),
-                SizedBox(width: 10.w),
-                _infoBox(Iconsax.ruler, "Dimensions"),
-                SizedBox(width: 10.w),
-                _infoBox(Iconsax.shop, "In Stock"),
-              ],
+          SizedBox(
+            height: 50.h,
+            child: ListView.separated(
+              padding: EdgeInsets.symmetric(horizontal: 20.w),
+              scrollDirection: Axis.horizontal,
+              separatorBuilder: (context, index) => SizedBox(width: 10.w),
+              itemCount: data.dimensions.length,
+              itemBuilder: (context, index) {
+                return Container(
+                  width: 55.w,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(12.r),
+                    border: Border.all(
+                      color: AppColors.kWhiteColor.withOpacity(0.6),
+                    ),
+                  ),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [
+                      Icon(Iconsax.ruler,
+                          size: 18, color: AppColors.kWhiteColor),
+                      Text(
+                        data.dimensions[index],
+                        style: AppTypography.interMedium(10).copyWith(
+                          color: AppColors.kWhiteColor.withOpacity(0.5),
+                        ),
+                      ),
+                    ],
+                  ),
+                );
+              },
             ),
-          ),
+          )
         ],
       ),
       bottomSheet: BottomSheetWidget(),
     );
   }
-}
-
-// Reusable widget
-Widget _infoBox(IconData icon, String text) {
-  return Container(
-    padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 10),
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(12.r),
-      border: Border.all(color: AppColors.kGreyColor),
-    ),
-    child: Row(
-      children: [
-        Icon(icon, size: 18, color: AppColors.kWhiteColor),
-        const SizedBox(width: 6),
-        Text(
-          text,
-          style: const TextStyle(color: AppColors.kWhiteColor, fontSize: 12),
-        ),
-      ],
-    ),
-  );
 }
