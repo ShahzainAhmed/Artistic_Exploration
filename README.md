@@ -1,16 +1,41 @@
-# artistic_exploration
+# Artistic Exploration
 
-A new Flutter project.
+## LinkedIn Post:
 
-## Getting Started
 
-This project is a starting point for a Flutter application.
+## App Structure
 
-A few resources to get you started if this is your first Flutter project:
+`tree lib/ -L 2`
+```lib/
+├── main.dart
+├── models
+│   └── paintings_model.dart
+├── resources
+│   ├── app_assets.dart
+│   ├── app_colors.dart
+│   ├── app_constants.dart
+│   ├── app_themes.dart
+│   └── app_typography.dart
+├── routes
+│   ├── app_pages.dart
+│   └── app_routes.dart
+├── view
+│   ├── detail
+│   ├── home
+│   └── onboarding
+└── widgets
+    └── bottom_bar_widget.dart
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+## Screenshots
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Here are some screenshots of the application:
+
+| Splash Screen                                          | Home Screen                            | Detail Screen                                        
+| -------------------------------------------------- | ---------------------------------------------- | -------------------------------------------- |
+| <img src="screenshots/splash.png" width="250"> | <img src="screenshots/home.png" width="250"> | <img src="screenshots/detail.png" width="250"> | 
+
+### Preview:
+<div align="center">
+  <video src=" " width=100/>
+<div/>
