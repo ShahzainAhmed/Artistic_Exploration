@@ -37,5 +37,5 @@ Here are some screenshots of the application:
 
 ### Preview:
 <div align="center">
-  <video src=" " width=100/>
+  <video src="https://github.com/user-attachments/assets/3c4f9f4f-71bd-4575-85b5-da62e985820c" width=100/>
 <div/>
